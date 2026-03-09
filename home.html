@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>GitHub Issues Tracker</title>
+
+    <link
+      rel="shortcut icon" href="./assets/github-logo.png" type="image/x-icon"/>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header
+      class="px-6 py-4 flex items-center justify-between bg-white border-b border-gray-200"
+    >
+      <div class="flex items-center gap-2">
+        <img src="./assets/github-logo.png" class="size-12" />
+        <h2 class="text-2xl font-semibold text-[#1F2937]">
+          GitHub Issues Tracker
+        </h2>
+      </div>
+
+      <section class="flex justify-center">
+        <div class="join">
+          <div>
+            <label class="input validator join-item">
+              <input
+                id="search-field"
+                type="text"
+                placeholder="Search issues..."
+              />
+            </label>
+          </div>
+
+          <button
+            id="search-btn"
+            class="btn btn-primary join-item"
+            onclick="searchIssues()"
+          >
+            Search
+          </button>
+        </div>
+      </section>
+    </header>
+
+    <main class="w-11/12 mx-auto py-8">
+      <section
+        class="flex flex-wrap gap-2 bg-white p-6 shadow rounded mb-6 border-b text-gray-300"
+      >
+        <button
+          id="tab-all-btn"
+          onclick="
+            setActiveButton('tab-all-btn');
+            loadHomepage();
+          "
+          class="btn btn-primary w-30"
+        >
+          All
+        </button>
+
+        <button
+          id="tab-open-btn"
+          onclick="
+            setActiveButton('tab-open-btn');
+            loadOpenIssues();
+          "
+          class="btn btn-outline btn-primary w-30"
+        >
+          Open
+        </button>
+
+        <button
+          id="tab-closed-btn"
+          onclick="
+            setActiveButton('tab-closed-btn');
+            loadClosedIssues();
+          "
+          class="btn btn-outline btn-primary w-30"
+        >
+          Closed
+        </button>
+      </section>
+      <section
+        id="issues-summary"
+        class="bg-white p-6 rounded-t-lg shadows mb-1"
+      ></section>
+
+      <section
+        id="loading-box"
+        class="flex justify-center items-center mt-20"
+        style="display: none"
+      >
+        <span class="loading loading-spinner loading-xl"></span>
+      </section>
+
+      <section class="bg-white p-6 shadows mb-6">
+        <div
+          id="issues-card-grid"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3"
+        ></div>
+      </section>
+    </main>
+    <dialog id="issue-modal" class="modal">
+      <div class="modal-box w-11/12 max-w-2xl">
+        <div id="issue-modal-body"></div>
+
+        <div class="modal-action">
+          <form method="dialog">
+            <button class="btn">Close</button>
+          </form>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="logic/home.js"></script>
+  </body>
+</html>
